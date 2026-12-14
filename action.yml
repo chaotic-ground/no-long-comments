@@ -1,0 +1,55 @@
+name: No long comments
+description: Fails when a change adds three or more comment lines in a row.
+branding:
+  icon: scissors
+  color: gray-dark
+
+inputs:
+  baseline:
+    description: >-
+      Commit to compare against. Only comment blocks added since this commit
+      fail. Empty or all zeros scans the whole tree.
+    default: ${{ github.event.pull_request.base.sha || github.event.before }}
+  exclude:
+    description: >-
+      Newline-separated path globs to skip, on top of the defaults
+      (*.md, *.markdown).
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      id: cache
+      with:
+        path: ~/.cache/opengrep
+        key: opengrep-v1.30.0-35779bdd72e92129c8df2a77f0c55e8c08356801ea92591ef32108d6b28d564c
+
+    - if: steps.cache.outputs.cache-hit != 'true'
+      name: Install Opengrep
+      shell: bash
+      env:
+        VERSION: v1.30.0
+        SHA256: 35779bdd72e92129c8df2a77f0c55e8c08356801ea92591ef32108d6b28d564c
+      run: |
+        mkdir -p ~/.cache/opengrep
+        curl -fsSL -o ~/.cache/opengrep/opengrep \
+          "https://github.com/opengrep/opengrep/releases/download/$VERSION/opengrep_manylinux_x86"
+        echo "$SHA256  $HOME/.cache/opengrep/opengrep" | sha256sum -c -
+        chmod +x ~/.cache/opengrep/opengrep
+
+    - name: Scan
+      shell: bash
+      env:
+        BASELINE: ${{ inputs.baseline }}
+        EXCLUDE: ${{ inputs.exclude }}
+        RULES: ${{ github.action_path }}/rules.yaml
+      run: |
+        args=(--config "$RULES" --error --exclude '*.md' --exclude '*.markdown')
+        while IFS= read -r glob; do
+          [ -n "$glob" ] && args+=(--exclude "$glob")
+        done <<< "$EXCLUDE"
+        if [ -n "$BASELINE" ] && [ -n "${BASELINE//0/}" ]; then
+          args+=(--baseline-commit "$BASELINE")
+        fi
+        ~/.cache/opengrep/opengrep scan "${args[@]}" .
