@@ -30,10 +30,12 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: chaotic-ground/no-long-comments@v1
+      - uses: chaotic-ground/no-long-comments@<commit SHA>  # vX.Y.Z
 ```
 
-`fetch-depth: 0` is needed so the baseline commit is in the clone.
+`fetch-depth: 0` is needed so the baseline commit is in the clone. Pin the
+commit SHA of a [release](https://github.com/chaotic-ground/no-long-comments/releases);
+there is no moving `v1` tag.
 
 ## Inputs
 
@@ -46,7 +48,7 @@ Opengrep's default ignore list (`dist/`, `node_modules/` and the like) also
 applies. Generated files elsewhere are a common thing to exclude:
 
 ```yaml
-      - uses: chaotic-ground/no-long-comments@v1
+      - uses: chaotic-ground/no-long-comments@<commit SHA>  # vX.Y.Z
         with:
           exclude: |
             generated/
