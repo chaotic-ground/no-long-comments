@@ -8,8 +8,6 @@ on:
 
 permissions: {}
 
-# No moving v<major> tag: callers pin a release's commit SHA, as the README shows.
-
 jobs:
   release-please:
     runs-on: ubuntu-latest
@@ -20,5 +18,4 @@ jobs:
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7  # v5.0.0
         id: release
         with:
-          # Dotfile config to match the dot-prefixed manifest; config-file points the action at it.
           config-file: .release-please-config.json
