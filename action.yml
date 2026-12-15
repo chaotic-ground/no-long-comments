@@ -8,8 +8,9 @@ inputs:
   baseline:
     description: >-
       Commit to compare against. Only comment blocks added since this commit
-      fail. Empty or all zeros scans the whole tree.
-    default: ${{ github.event.pull_request.base.sha || github.event.before }}
+      fail. Empty or all zeros scans the whole tree. auto uses the current
+      base of a pull request, or the commit before a push.
+    default: auto
   exclude:
     description: >-
       Newline-separated path globs to skip, on top of the defaults
@@ -42,6 +43,8 @@ runs:
       shell: bash
       env:
         BASELINE: ${{ inputs.baseline }}
+        PR_BASE: ${{ github.event.pull_request.base.sha }}
+        BEFORE: ${{ github.event.before }}
         EXCLUDE: ${{ inputs.exclude }}
         RULES: ${{ github.action_path }}/rules.yaml
       run: |
@@ -49,6 +52,13 @@ runs:
         while IFS= read -r glob; do
           [ -n "$glob" ] && args+=(--exclude "$glob")
         done <<< "$EXCLUDE"
+        if [ "$BASELINE" = auto ]; then
+          if [ -n "$PR_BASE" ] && git rev-parse -q --verify HEAD^2 >/dev/null; then
+            BASELINE=$(git rev-parse HEAD^1)
+          else
+            BASELINE=${PR_BASE:-$BEFORE}
+          fi
+        fi
         if [ -n "$BASELINE" ] && [ -n "${BASELINE//0/}" ]; then
           args+=(--baseline-commit "$BASELINE")
         fi
