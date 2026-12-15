@@ -41,7 +41,7 @@ there is no moving `v1` tag.
 
 | Name | Default | Meaning |
 | --- | --- | --- |
-| `baseline` | the pull request base, or the commit before the push | Only blocks added since this commit fail. Empty scans the whole tree. |
+| `baseline` | `auto`: the current base of the pull request, or the commit before the push | Only blocks added since this commit fail. Empty scans the whole tree. |
 | `exclude` | | Newline-separated path globs to skip. `*.md` and `*.markdown` are always skipped. |
 
 Opengrep's default ignore list (`dist/`, `node_modules/` and the like) also
