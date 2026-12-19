@@ -1,8 +1,9 @@
 # no-long-comments
 
 Fails a pull request or push that adds three or more comment lines in a row
-(`//` or `#`; only `//` in CSS and Less). Comment blocks that are already on the
-base commit do not fail. It runs [Opengrep](https://github.com/opengrep/opengrep)
+(`//` or `#`). Lines starting with `#[` or `#!` are not counted, and only `//`
+counts in C-family, Rust, Go, JavaScript, TypeScript and CSS files. Comment
+blocks that are already on the base commit do not fail. It runs [Opengrep](https://github.com/opengrep/opengrep)
 with the rule in [rules.yaml](rules.yaml).
 
 Use at your own risk.
