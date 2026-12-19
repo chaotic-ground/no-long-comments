@@ -2,7 +2,7 @@ rules:
   - id: long-comment-block
     languages: [regex]
     # Ends before the last newline, so a bump of the line below is not a new finding
-    pattern-regex: '(?m)(^[ \t]*(//(?![/!][ \t]*#[ \t]+(Errors|Panics|Safety|Examples)[ \t]*$)|#(?![\[!]))[^\n]*\n){2,}^[ \t]*(//(?![/!][ \t]*#[ \t]+(Errors|Panics|Safety|Examples)[ \t]*$)|#(?![\[!]))[^\n]*'
+    pattern-regex: '(?m)(^[ \t]*(//|#(?![\[!]))[^\n]*\n){2,}^[ \t]*(//|#(?![\[!]))[^\n]*'
     paths:
       exclude: &slash-only
         - '*.c'
@@ -40,8 +40,17 @@ rules:
   # Lines starting with # are attributes, directives, selectors or private fields there
   - id: long-comment-block-slash
     languages: [regex]
-    pattern-regex: '(?m)(^[ \t]*//(?![/!][ \t]*#[ \t]+(Errors|Panics|Safety|Examples)[ \t]*$)[^\n]*\n){2,}^[ \t]*//(?![/!][ \t]*#[ \t]+(Errors|Panics|Safety|Examples)[ \t]*$)[^\n]*'
+    pattern-regex: '(?m)(^[ \t]*//[^\n]*\n){2,}^[ \t]*//[^\n]*'
     paths:
       include: *slash-only
+      exclude: ['*.rs']
+    message: *message
+    severity: WARNING
+  # rustdoc section headings split a doc comment into separate blocks
+  - id: long-comment-block-rust
+    languages: [regex]
+    pattern-regex: '(?m)(^[ \t]*//(?![/!][ \t]*#[ \t]+(Errors|Panics|Safety|Examples)[ \t]*$)[^\n]*\n){2,}^[ \t]*//(?![/!][ \t]*#[ \t]+(Errors|Panics|Safety|Examples)[ \t]*$)[^\n]*'
+    paths:
+      include: ['*.rs']
     message: *message
     severity: WARNING
