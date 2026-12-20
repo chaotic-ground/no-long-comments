@@ -18,6 +18,10 @@ import {
   to = module.repo.github_repository.this
 }
 import {
+  id = "no-long-comments:30013945"
+  to = module.repo.github_repository_ruleset.default
+}
+import {
   for_each = var.github_actions ? {} : { alerts = 0 }
   id       = "no-long-comments"
   to       = module.repo.github_repository_vulnerability_alerts.this[each.value]
