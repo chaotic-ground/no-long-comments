@@ -1,5 +1,5 @@
 module "repo" {
-  source = "git::https://github.com/chaotic-ground/terraform-github-chaotic-repository?ref=84ef670fc88410fb911bb808c9ac3a88c8ed0ade"
+  source = "git::https://github.com/chaotic-ground/terraform-github-chaotic-repository?ref=v1.0.0"
 
   name        = "no-long-comments"
   description = "Fails a change that adds three or more comment lines in a row"
