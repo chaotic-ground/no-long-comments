@@ -43,5 +43,14 @@ rules:
     pattern-regex: '(?m)(^[ \t]*//[^\n]*\n){2,}^[ \t]*//[^\n]*'
     paths:
       include: *slash-only
+      exclude: ['*.rs']
+    message: *message
+    severity: WARNING
+  # rustdoc section headings split a doc comment into separate blocks
+  - id: long-comment-block-rust
+    languages: [regex]
+    pattern-regex: '(?m)(^[ \t]*//(?![/!][ \t]*#[ \t]+(Errors|Panics|Safety|Examples)[ \t]*$)[^\n]*\n){2,}^[ \t]*//(?![/!][ \t]*#[ \t]+(Errors|Panics|Safety|Examples)[ \t]*$)[^\n]*'
+    paths:
+      include: ['*.rs']
     message: *message
     severity: WARNING

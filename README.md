@@ -2,9 +2,11 @@
 
 Fails a pull request or push that adds three or more comment lines in a row
 (`//` or `#`). Lines starting with `#[` or `#!` are not counted, and only `//`
-counts in C-family, Rust, Go, JavaScript, TypeScript and CSS files. Comment
-blocks that are already on the base commit do not fail. It runs [Opengrep](https://github.com/opengrep/opengrep)
-with the rule in [rules.yaml](rules.yaml).
+counts in C-family, Rust, Go, JavaScript, TypeScript and CSS files. In Rust
+files only, a rustdoc section heading (`# Errors`, `# Panics`, `# Safety` or
+`# Examples` after `///` or `//!`) is not counted and splits the lines around
+it into separate blocks. Comment blocks that are already on the base commit do
+not fail. It runs [Opengrep](https://github.com/opengrep/opengrep) with the rule in [rules.yaml](rules.yaml).
 
 Use at your own risk.
 
